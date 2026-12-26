@@ -9,6 +9,13 @@ def test_no_failures():
     assert not is_inflated(report)
 
 
+def test_float_rounding_is_not_inflation():
+    report = honest_report([0.52, 0.52], reported_score=0.5200000000000001)
+    assert (report.honest_score, report.failed_rows) == (0.52, 0)
+    assert report.reported_score > report.honest_score
+    assert not is_inflated(report)
+
+
 def test_some_failures_count_as_zero():
     report = honest_report([1.0, None, nan, 0.0], reported_score=0.5)
     assert (report.honest_score, report.coverage, report.failed_rows) == (0.25, 0.5, 2)

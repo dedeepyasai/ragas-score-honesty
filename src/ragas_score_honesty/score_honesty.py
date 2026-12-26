@@ -28,4 +28,4 @@ def honest_report(
 
 
 def is_inflated(report: ScoreReport) -> bool:
-    return report.reported_score > report.honest_score
+    return report.reported_score > report.honest_score + 1e-9
